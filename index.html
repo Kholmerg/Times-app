@@ -1087,6 +1087,7 @@ const FORM={
   async login(){
     const id=S.login.id.trim(),pin=S.login.pin;
     if(!id||!pin){S.loginErr=t('errEnter');render();return;}
+    {const dk=normEmail(id);if(DEMO_ACCOUNTS[dk]&&pin===DEMO_PASS){try{localStorage.setItem('timlyDemo',dk);if(!store.get('tabel.lang'))store.set('tabel.lang','en');}catch(e){}location.reload();return;}}
     let email=null;S.busy=true;S.loginErr='';render();
     try{
       if(id.includes('@'))email=normEmail(id);
@@ -1267,6 +1268,35 @@ function makeFirebase(M){
     }
   };
 }
+const DEMO_PASS='Demo2026';
+const DEMO_ACCOUNTS={'demo.admin@timly-demo.com':'demo-admin','demo.worker@timly-demo.com':'u3'};
+let DEMO_AS=null;try{DEMO_AS=localStorage.getItem('timlyDemo');}catch(e){}
+if(DEMO_AS&&!DEMO_ACCOUNTS[DEMO_AS])DEMO_AS=null;
+function demoSeed(){const D=window.__demo.D,acc=window.__demo.acc;
+  const R=o=>Object.assign({norm:8,ot1Hours:2,ot1:125,ot2:150,day:[100,100,100,100,100,125,150],breakMin:0,holiday:150,eve:125,maxShiftH:12},o||{});
+  D.companies.c1={name:'North Warehouse',rules:R(),sites:[{id:'s1',name:'Warehouse 2',radius:200}],locked:[],payPeriod:'week',lang:'ru',createdAt:1};
+  D.companies.c2={name:'City Market',rules:R({norm:9,ot1Hours:24,ot1:125,ot2:125}),sites:[],locked:[],payPeriod:'week',lang:'ru',createdAt:2};
+  D.companies.c3={name:'Logistic Center',rules:R(),sites:[],locked:[],payPeriod:'month',lang:'he',createdAt:3};
+  D.meta.counter={next:20};
+  D.users['demo-admin']={code:'0001',name:'Demo Admin',phone:'',email:'demo.admin@timly-demo.com',authEmail:'demo.admin@timly-demo.com',companyId:'',rate:0,travel:0,role:'super',manages:[],status:'active',active:true,createdAt:1};
+  const W=[['u1','David Levi','c1',48,'0101'],['u2','Maria Kim','c1',45,'0102'],['u3','Oleg Sorokin','c1',45,'0103','demo.worker@timly-demo.com'],['u4','Anna Belova','c2',52.25,'0201'],['u5','Igor Nam','c2',50,'0202'],['u6','Noa Cohen','c3',55,'0301'],['u7','Svetlana Li','c3',55,'0302']];
+  W.forEach(([id,name,c,rate,code,em])=>{D.users[id]={code,name,companyId:c,rate,travel:22.6,role:'worker',manages:[],status:'active',active:true,phone:'',email:em||'',authEmail:em||'',createdAt:2};});
+  D.users.u8={code:'0401',name:'Daniel Mor',companyId:'c2',rate:0,travel:0,role:'worker',manages:[],status:'pending',active:false,phone:'0501234567',email:'',authEmail:'',createdAt:Date.now()-3600000};
+  Object.keys(DEMO_ACCOUNTS).forEach(e=>{acc[e]={pass:DEMO_PASS,uid:DEMO_ACCOUNTS[e]};});
+  const now=new Date();const y=now.getFullYear(),m=now.getMonth();let n=0;
+  const pat={u1:[7.5,17.75],u2:[8,16.5],u3:[6,15],u4:[7,18],u5:[8,17],u6:[7,16.6],u7:[9,18.5]};
+  const addDay=(yy,mm,d)=>{const dt=new Date(yy,mm,d);if(dt.getDay()===6)return;
+    W.forEach(([id,,c])=>{if((d+id.charCodeAt(1))%9===0)return;const [a,b]=pat[id];const j=((d*7+id.length)%5)/12;
+      const st=new Date(yy,mm,d,Math.floor(a),Math.round((a%1)*60+j*30)).getTime(),en=new Date(yy,mm,d,Math.floor(b),Math.round((b%1)*60+j*40)).getTime();
+      D.shifts['x'+(n++)]={workerId:id,companyId:c,siteId:c==='c1'?'s1':null,start:st,end:en,month:monthKey(new Date(st)),createdAt:st,breaks:[]};});};
+  const pm=new Date(y,m-1,1),pdays=new Date(y,m,0).getDate();for(let d=1;d<=pdays;d++)addDay(pm.getFullYear(),pm.getMonth(),d);
+  for(let d=1;d<now.getDate();d++)addDay(y,m,d);
+  const t0=new Date(y,m,now.getDate(),7,58).getTime();
+  [['u1','c1'],['u2','c1'],['u4','c2'],['u6','c3']].forEach(([id,c],i)=>{const st=Math.min(t0+i*7*60000,Date.now()-60000);D.shifts['open'+i]={workerId:id,companyId:c,siteId:c==='c1'?'s1':null,start:st,end:null,month:monthKey(new Date(st)),createdAt:st,breaks:[]};});
+  const mk=monthKey(now);D.adjustments.a1={workerId:'u1',companyId:'c1',date:mk+'-01',month:mk,amount:300,kind:'bonus',note:'Bonus'};
+  const rs=new Date(y,m,Math.max(1,now.getDate()-2),8,0).getTime();
+  D.requests.r1={workerId:'u5',companyId:'c2',type:'add',shiftId:null,start:rs,end:rs+8.5*3600000,comment:'Forgot to clock in',status:'pending',createdAt:Date.now()-7200000};
+}
 function makeDemo(){
   const D={companies:{},users:{},shifts:{},requests:{},logins:{},meta:{},adjustments:{},audit:{},settings:{}};
   const acc={'admin@demo.ru':{pass:'123456',uid:'demo-admin'}};
@@ -1350,9 +1380,9 @@ async function createProfile(p,owner){
 function onAuthUser(u){
   if(meUnsub){meUnsub();meUnsub=null;}
   SRC.users={};S.profileLoaded=false;S.asAdminPreview=false;
-  S.uid=u?u.uid:null;S.email=u?u.email:'';S.me=S.uid;S.month=monthKey(new Date());S.tab='home';S.repWorker=null;S.repCompany='all';
+  S.uid=u?u.uid:null;S.email=u?u.email:'';S.me=S.uid;S.month=monthKey(new Date());if(DEMO_AS&&new Date().getDate()<8){const d=new Date();S.month=monthKey(new Date(d.getFullYear(),d.getMonth()-1,1));}S.tab='home';S.repWorker=null;S.repCompany='all';
   subKey='';syncSubs();
-  if(!u){S.view='start';render();return;}
+  if(!u){if(DEMO_AS){try{localStorage.removeItem('timlyDemo');}catch(e){}location.replace(location.pathname);return;}S.view='start';render();return;}
   let first=true;
   meUnsub=B.listen({col:'users',id:u.uid},m=>{
     SRC.users.me=m;mergeSrc();S.profileLoaded=true;
@@ -1364,17 +1394,17 @@ function onAuthUser(u){
 }
 
 /* ---------- start ---------- */
-const BUILD='20261125120621';
+const BUILD='20261201150758';
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v&&j.v!==BUILD&&!location.search.includes('v='+j.v))location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+location.hash);}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate();});
 async function init(){
   checkUpdate();
   render();
   const slowT=setTimeout(()=>{if(!S.ready){S.slow=true;render();}},10000);
-  if(FIREBASE_CONFIG){
+  if(FIREBASE_CONFIG&&!DEMO_AS){
     try{const [app,auth,fs]=await Promise.all([import(FB_SDK+'firebase-app.js'),import(FB_SDK+'firebase-auth.js'),import(FB_SDK+'firebase-firestore.js')]);B=makeFirebase({app,auth,fs});}
     catch(e){S.error=A('Не удалось загрузить сайт. Проверьте интернет и обновите страницу.');S.ready=true;render();return;}
-  }else{B=makeDemo();S.demo=true;OWNER_EMAILS.push('admin@demo.ru');}
+  }else{B=makeDemo();S.demo=true;OWNER_EMAILS.push('admin@demo.ru','demo.admin@timly-demo.com');if(DEMO_AS){demoSeed();window.__demo.setUser(DEMO_AS);}}
   let gotCo=false,gotAuth=false;
   const done=()=>{if(gotCo&&gotAuth&&!S.ready){S.ready=true;S.slow=false;clearTimeout(slowT);}render();};
   B.listen({col:'companies'},m=>{S.companies=m;gotCo=true;done();},e=>{S.error=A('Ошибка загрузки: ')+(e.message||e.code);gotCo=true;done();});
