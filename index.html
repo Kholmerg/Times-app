@@ -243,7 +243,7 @@ const mapUrl=l=>'https://maps.google.com/?q='+l.lat+','+l.lng;
 let LANG=['ru','he','en'].includes(store.get('tabel.lang'))?store.get('tabel.lang'):'ru';
 const LOCALE={ru:'ru-RU',he:'he-IL',en:'en-GB'};
 const T={
-ru:{loginTitle:'Отметка рабочего времени',loginSub:'Войдите по ID, телефону или email.',loginId:'ID, телефон или email',password:'Пароль',signIn:'Войти',signingIn:'Входим…',forgot:'Забыли пароль?',firstTime:'Первый раз здесь?',register:'Зарегистрироваться',
+ru:{demoTitle:'Демо-версия',demoText:'Посмотрите приложение на примере с тестовыми данными. Ничего не сохраняется.',demoAdmin:'Демо: администратор',demoWorker:'Демо: работник',loginTitle:'Отметка рабочего времени',loginSub:'Войдите по ID, телефону или email.',loginId:'ID, телефон или email',password:'Пароль',signIn:'Войти',signingIn:'Входим…',forgot:'Забыли пароль?',firstTime:'Первый раз здесь?',register:'Зарегистрироваться',
 errEnter:'Введите логин и пароль',errNotFound:'Такой ID или телефон не найден',errTooMany:'Слишком много попыток. Подождите пару минут.',errNetwork:'Нет связи с сервером',errWrong:'Неверный логин или пароль',
 regTitle:'Регистрация',name:'Имя и фамилия',company:'Компания',phone:'Телефон',email:'Email',regHint:'Нужен телефон или email. Лучше указать email: по нему можно восстановить пароль.',pass6:'Пароль (от 6 символов)',again:'Ещё раз',send:'Отправить',cancel:'Отмена',noCompanies:'Компаний пока нет. Сейчас может зарегистрироваться только администратор.',
 eName:'Укажите имя',ePhoneOrEmail:'Укажите телефон или email',ePhone:'Проверьте номер телефона',eEmail:'Проверьте email',ePass6:'Пароль: минимум 6 символов',ePassMatch:'Пароли не совпадают',eNoCo:'Компаний пока нет. Попросите администратора добавить их.',ePhoneTaken:'Такой телефон уже зарегистрирован. Попробуйте войти.',eEmailTaken:'Такой email уже зарегистрирован. Попробуйте войти.',eWeak:'Слишком простой пароль',eFail:'Не получилось, попробуйте ещё раз',
@@ -262,7 +262,7 @@ whereToday:'Где вы работаете сегодня?',otherPlace:'Друг
 tStarted:'Смена началась',tEnded:'Смена закончена: {h}',tReqSent:'Запрос отправлен старшему',tBreak:'Перерыв начался',tResume:'Работа продолжается',tNoGeo:'Место не определено, но время отмечено',
 shortShift:'Смена длилась меньше минуты. Закончить?',finish:'Закончить',logout:'Выйти',adminPanel:'Админ-панель',youAre:'Вы {r}.',roleSuper:'главный админ',roleManager:'старший',
 eNoRights:'Нет прав на это действие.',eNet:'Нет связи с сервером. Проверьте интернет.',eSave:'Не сохранилось, попробуйте ещё раз.',loading:'Загрузка…',holiday:'праздник',eve:'канун праздника',privacy:'Политика конфиденциальности',notifLong:'Вы на смене уже {h} ч. Не забудьте закончить смену, когда уйдёте.',notifForgot:'Смена открыта больше {h} ч. Если вы уже ушли, закончите смену и отправьте исправление времени.'},
-he:{loginTitle:'דיווח שעות עבודה',loginSub:'כניסה עם מספר עובד, טלפון או אימייל.',loginId:'מספר עובד, טלפון או אימייל',password:'סיסמה',signIn:'כניסה',signingIn:'נכנסים…',forgot:'שכחת סיסמה?',firstTime:'פעם ראשונה כאן?',register:'הרשמה',
+he:{demoTitle:'גרסת הדגמה',demoText:'צפו באפליקציה עם נתוני דוגמה. שום דבר לא נשמר.',demoAdmin:'הדגמה: מנהל',demoWorker:'הדגמה: עובד',loginTitle:'דיווח שעות עבודה',loginSub:'כניסה עם מספר עובד, טלפון או אימייל.',loginId:'מספר עובד, טלפון או אימייל',password:'סיסמה',signIn:'כניסה',signingIn:'נכנסים…',forgot:'שכחת סיסמה?',firstTime:'פעם ראשונה כאן?',register:'הרשמה',
 errEnter:'יש להזין שם משתמש וסיסמה',errNotFound:'מספר עובד או טלפון לא נמצא',errTooMany:'יותר מדי ניסיונות. נסו שוב בעוד כמה דקות.',errNetwork:'אין חיבור לשרת',errWrong:'שם משתמש או סיסמה שגויים',
 regTitle:'הרשמה',name:'שם מלא',company:'חברה',phone:'טלפון',email:'אימייל',regHint:'נדרש טלפון או אימייל. עדיף אימייל: דרכו אפשר לשחזר סיסמה.',pass6:'סיסמה (לפחות 6 תווים)',again:'שוב',send:'שליחה',cancel:'ביטול',noCompanies:'עדיין אין חברות. כרגע רק מנהל יכול להירשם.',
 eName:'יש להזין שם',ePhoneOrEmail:'יש להזין טלפון או אימייל',ePhone:'בדקו את מספר הטלפון',eEmail:'בדקו את האימייל',ePass6:'סיסמה: לפחות 6 תווים',ePassMatch:'הסיסמאות לא תואמות',eNoCo:'עדיין אין חברות. בקשו מהמנהל להוסיף אותן.',ePhoneTaken:'הטלפון כבר רשום. נסו להיכנס.',eEmailTaken:'האימייל כבר רשום. נסו להיכנס.',eWeak:'הסיסמה פשוטה מדי',eFail:'לא הצליח, נסו שוב',
@@ -281,7 +281,7 @@ whereToday:'איפה אתה עובד היום?',otherPlace:'מקום אחר',nea
 tStarted:'המשמרת התחילה',tEnded:'המשמרת הסתיימה: {h}',tReqSent:'הבקשה נשלחה לאחראי',tBreak:'ההפסקה התחילה',tResume:'חזרת לעבודה',tNoGeo:'המיקום לא זוהה, אבל השעה נרשמה',
 shortShift:'המשמרת נמשכה פחות מדקה. לסיים?',finish:'לסיים',logout:'יציאה',adminPanel:'ניהול',youAre:'את/ה {r}.',roleSuper:'מנהל ראשי',roleManager:'אחראי',
 eNoRights:'אין הרשאה לפעולה הזו.',eNet:'אין חיבור לשרת. בדקו את האינטרנט.',eSave:'לא נשמר, נסו שוב.',loading:'טוען…',holiday:'חג',eve:'ערב חג',privacy:'מדיניות פרטיות',notifLong:'את/ה במשמרת כבר {h} שעות. אל תשכח/י לסיים את המשמרת כשיוצאים.',notifForgot:'המשמרת פתוחה יותר מ-{h} שעות. אם כבר יצאת, סיים/י את המשמרת ושלח/י תיקון שעות.'},
-en:{loginTitle:'Work time clock',loginSub:'Sign in with your ID, phone or email.',loginId:'ID, phone or email',password:'Password',signIn:'Sign in',signingIn:'Signing in…',forgot:'Forgot password?',firstTime:'First time here?',register:'Register',
+en:{demoTitle:'Demo mode',demoText:'Explore the app with sample data. Nothing is saved.',demoAdmin:'Demo: administrator',demoWorker:'Demo: worker',loginTitle:'Work time clock',loginSub:'Sign in with your ID, phone or email.',loginId:'ID, phone or email',password:'Password',signIn:'Sign in',signingIn:'Signing in…',forgot:'Forgot password?',firstTime:'First time here?',register:'Register',
 errEnter:'Enter your login and password',errNotFound:'This ID or phone was not found',errTooMany:'Too many attempts. Wait a couple of minutes.',errNetwork:'No connection to the server',errWrong:'Wrong login or password',
 regTitle:'Registration',name:'Full name',company:'Company',phone:'Phone',email:'Email',regHint:'A phone or email is required. Email is better: you can reset your password with it.',pass6:'Password (6+ characters)',again:'Repeat',send:'Send',cancel:'Cancel',noCompanies:'No companies yet. Only the administrator can register now.',
 eName:'Enter your name',ePhoneOrEmail:'Enter a phone or email',ePhone:'Check the phone number',eEmail:'Check the email',ePass6:'Password: at least 6 characters',ePassMatch:'Passwords do not match',eNoCo:'No companies yet. Ask the administrator to add them.',ePhoneTaken:'This phone is already registered. Try signing in.',eEmailTaken:'This email is already registered. Try signing in.',eWeak:'Password is too simple',eFail:'Something went wrong, try again',
@@ -478,6 +478,7 @@ function startView(){
   '<button class="btn primary big" type="submit"'+(S.busy?' disabled':'')+'>'+(S.busy?t('signingIn'):t('signIn'))+'</button></form>'+
   '<div class="row"><button class="btn ghost" data-act="forgot">'+t('forgot')+'</button></div>'+
   '<div class="row between" style="border-top:1px solid var(--line);padding-top:12px"><span class="muted">'+t('firstTime')+'</span><button class="btn" data-act="regForm">'+t('register')+'</button></div></section>'+
+  '<section class="card"><h2>'+t('demoTitle')+'</h2><p class="muted small">'+t('demoText')+'</p><div class="row"><button class="btn" data-act="demoGo" data-arg="demo.admin@timly-demo.com">'+t('demoAdmin')+'</button><button class="btn" data-act="demoGo" data-arg="demo.worker@timly-demo.com">'+t('demoWorker')+'</button></div></section>'+
   '<p class="small" style="text-align:center"><a href="privacy.html" target="_blank" rel="noopener">'+t('privacy')+'</a></p>';
   return h;
 }
@@ -1055,6 +1056,7 @@ const ACT={
     if(how==='lock')confirmModal(A('Закрыть ')+monthLabel(m)+(ids.length>1?A(' для всех компаний'):A(' для «')+companyName(ids[0])+'»')+A('? Смены, запросы и доплаты за этот месяц больше нельзя будет менять.'),A('Закрыть месяц'),go);else go();
   },
   regForm(){regModal();},
+  demoGo(e){if(DEMO_ACCOUNTS[e])demoEnter(e);},
   actAsAdmin(id){S.me=id;S.asAdminPreview=true;S.view='admin';S.tab='now';S.repWorker=null;S.repCompany='all';render();window.scrollTo(0,0);},
   myTable(){S.view='worker';S.me=S.uid;S.month=monthKey(new Date());syncSubs();render();window.scrollTo(0,0);},
   regAccept(id){workerModal(id);},
@@ -1087,7 +1089,7 @@ const FORM={
   async login(){
     const id=S.login.id.trim(),pin=S.login.pin;
     if(!id||!pin){S.loginErr=t('errEnter');render();return;}
-    {const dk=normEmail(id);if(DEMO_ACCOUNTS[dk]&&pin===DEMO_PASS){try{localStorage.setItem('timlyDemo',dk);if(!store.get('tabel.lang'))store.set('tabel.lang','en');}catch(e){}location.reload();return;}}
+    {const dk=normEmail(id).replace(/[\s,;"'<>]/g,'');if(DEMO_ACCOUNTS[dk]&&String(pin).trim().toLowerCase()===DEMO_PASS.toLowerCase()){demoEnter(dk);return;}}
     let email=null;S.busy=true;S.loginErr='';render();
     try{
       if(id.includes('@'))email=normEmail(id);
@@ -1270,7 +1272,8 @@ function makeFirebase(M){
 }
 const DEMO_PASS='Demo2026';
 const DEMO_ACCOUNTS={'demo.admin@timly-demo.com':'demo-admin','demo.worker@timly-demo.com':'u3'};
-let DEMO_AS=null;try{DEMO_AS=localStorage.getItem('timlyDemo');}catch(e){}
+let DEMO_AS=null;try{DEMO_AS=new URLSearchParams(location.search).get('demo')||localStorage.getItem('timlyDemo');}catch(e){}
+function demoEnter(dk){try{localStorage.setItem('timlyDemo',dk);if(!localStorage.getItem('tabel.lang'))localStorage.setItem('tabel.lang','en');}catch(e){}location.replace(location.pathname+'?demo='+encodeURIComponent(dk));}
 if(DEMO_AS&&!DEMO_ACCOUNTS[DEMO_AS])DEMO_AS=null;
 function demoSeed(){const D=window.__demo.D,acc=window.__demo.acc;
   const R=o=>Object.assign({norm:8,ot1Hours:2,ot1:125,ot2:150,day:[100,100,100,100,100,125,150],breakMin:0,holiday:150,eve:125,maxShiftH:12},o||{});
@@ -1394,8 +1397,8 @@ function onAuthUser(u){
 }
 
 /* ---------- start ---------- */
-const BUILD='20261201150758';
-async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v&&j.v!==BUILD&&!location.search.includes('v='+j.v))location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+location.hash);}catch(e){}}
+const BUILD='20261203170022';
+async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v&&j.v!==BUILD&&!location.search.includes('v='+j.v))location.replace(location.pathname+'?v='+encodeURIComponent(j.v)+(DEMO_AS?'&demo='+encodeURIComponent(DEMO_AS):'')+location.hash);}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate();});
 async function init(){
   checkUpdate();
